@@ -44,6 +44,35 @@
   footer .tag { font: 900 28px Outfit, sans-serif; } footer .tag span { color: var(--lime); }
   footer a { color: var(--lime); font: 700 20px Outfit, sans-serif; text-decoration: none; }
   footer p { color: #7d868b; font-size: 12px; margin-top: 16px; }
+  .cta { display: inline-flex; margin-top: 18px; background: var(--lime); color: #000; font: 800 17px Outfit, sans-serif; padding: 15px 24px; border-radius: 999px; text-decoration: none; box-shadow: 0 0 30px rgba(57,255,20,.35); transition: transform .15s ease; }
+  .cta:active { transform: scale(.96); }
+  #join { max-width: 680px; margin: 40px auto 0; padding: 0 22px; scroll-margin-top: 16px; }
+  #join .card { padding: 24px 20px; }
+  #join h2 { font: 900 30px/1.05 Outfit, sans-serif; margin: 0 0 10px; letter-spacing: -.5px; } #join h2 span { color: var(--lime); }
+  #join p.sub { color: #c9cfd3; font-size: 15px; line-height: 1.5; margin: 0 0 6px; }
+  .offer { background: rgba(57,255,20,.08); border: 1px solid rgba(57,255,20,.3); border-radius: 18px; padding: 14px; font-size: 14px; line-height: 1.5; margin: 14px 0 18px; }
+  .offer small { display: block; color: #9aa3a8; margin-top: 6px; font-size: 12px; }
+  label.f { display: block; font-size: 13px; color: #9aa3a8; margin-top: 14px; font-weight: 700; }
+  label.f input, label.f select { display: block; width: 100%; margin-top: 6px; background: #1A1E22; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 13px 14px; font: 500 16px Manrope, sans-serif; outline: none; }
+  label.f input:focus, label.f select:focus { border-color: var(--lime); }
+  .types { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .types button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 9px 14px; font: 700 14px Manrope, sans-serif; cursor: pointer; }
+  .types button.on { border-color: var(--lime); color: var(--lime); }
+  .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #c9cfd3; margin-top: 14px; line-height: 1.45; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--lime); flex-shrink: 0; margin-top: 1px; }
+  .submit { width: 100%; margin-top: 20px; border: 0; background: var(--lime); color: #000; font: 800 17px Outfit, sans-serif; border-radius: 999px; padding: 15px; cursor: pointer; }
+  .submit:disabled { opacity: .5; }
+  .msg { margin-top: 12px; font-size: 14px; } .msg.err { color: #ff8080; } .msg.ok { color: var(--lime); }
+  .hp { position: absolute; left: -9999px; }
+  details.privacy { margin-top: 16px; font-size: 13px; color: #9aa3a8; line-height: 1.55; }
+  details.privacy summary { cursor: pointer; color: #fff; font-weight: 700; }
+  .draft { color: #fcd34d; border: 1px solid rgba(252,211,77,.4); background: rgba(252,211,77,.08); border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
+  .check { display: flex; gap: 8px; margin-top: 8px; } .check input { flex: 1; min-width: 0; background: #1A1E22; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 13px 14px; font: 500 16px Manrope, sans-serif; text-transform: uppercase; outline: none; }
+  .check input:focus { border-color: var(--lime); }
+  .check button { border: 0; background: #fff; color: #000; font: 800 15px Outfit, sans-serif; border-radius: 14px; padding: 0 18px; cursor: pointer; }
+  .progress { margin-top: 12px; font-size: 15px; line-height: 1.5; } .progress b.big { font: 900 30px Outfit, sans-serif; color: var(--lime); }
+  .bar { display: flex; gap: 6px; margin: 10px 0 6px; } .bar i { flex: 1; height: 10px; border-radius: 99px; background: var(--lime); } .bar i.t { background: rgba(255,255,255,.12); }
+  .done { text-align: center; padding: 20px 0; } .done b { font: 900 26px Outfit, sans-serif; color: var(--lime); display: block; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -51,6 +80,7 @@
   <section class="hero">
     <h1>Watch adverts you'll<br /><span>actually enjoy.</span></h1>
     <p class="lead">firtyfive (say “thirty-five”) rewards you for watching local adverts. Watch 5, 10 or 20 minutes a day for seven days in a row and unlock 5, 10 or 20% off at participating businesses.</p>
+    <a class="cta" href="#join" data-testid="join-cta">Get your business on firtyfive</a>
   </section>
   <div class="tiers">
     <span class="tier" style="color:#CED4DE">silver · 5 min · 5%</span>
@@ -74,10 +104,108 @@
       </div>
     </article>
   </main>
+  <section id="join">
+    <div class="card">
+      <h2>Get your business<br/><span>on firtyfive.</span></h2>
+      <p class="sub">Businesses, charities, tradespeople and individual sellers: register your interest before we launch and we'll be in touch.</p>
+      <div class="offer" data-testid="offer-text"><b>Launch offer:</b> the first five qualifying, verified businesses in each postcode district (for example BN11 or BT1) will get seven days of free standard advertising.
+        <small>Registering interest doesn't guarantee a free place. Places are confirmed after we've verified your business, in the order registrations are received.</small></div>
+      <label class="f">Check your postcode district
+        <div class="check"><input id="pcCheck" placeholder="e.g. BN11 1AA" maxlength="10" autocomplete="postal-code" data-testid="district-postcode"><button type="button" id="pcBtn" data-testid="district-check">Check</button></div></label>
+      <div class="progress" id="progress" data-testid="district-progress" aria-live="polite"></div>
+      <form id="f" novalidate>
+        <label class="f">You are a
+          <div class="types" id="types"></div></label>
+        <label class="f">Your name<input name="contact_name" autocomplete="name" required maxlength="80" data-testid="f-contact"></label>
+        <label class="f"><span id="bnLabel">Business or organisation name</span><input name="business_name" autocomplete="organization" maxlength="100" data-testid="f-business"></label>
+        <label class="f">Email<input name="email" type="email" autocomplete="email" inputmode="email" required data-testid="f-email"></label>
+        <label class="f">Business postcode<input name="postcode" autocomplete="postal-code" required maxlength="10" placeholder="e.g. BN11 1AA" style="text-transform:uppercase" data-testid="f-postcode"></label>
+        <label class="f">Category<select name="category" required data-testid="f-category"><option value="">Choose a category</option></select></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk"><input type="checkbox" name="privacy_ack" data-testid="f-privacy"><span>I've read the privacy notice below and I'm happy for firtyfive to contact me about joining. <i>(required)</i></span></label>
+        <label class="chk"><input type="checkbox" name="marketing_consent" data-testid="f-marketing"><span>Yes, also send me occasional firtyfive news and offers by email. <i>(optional, unsubscribe any time)</i></span></label>
+        <button class="submit" type="submit" data-testid="f-submit">Register interest</button>
+        <div class="msg" id="msg" role="status" data-testid="f-msg"></div>
+      </form>
+      <details class="privacy" data-testid="privacy-notice"><summary>Privacy notice</summary>
+        <div id="draft" class="draft">Draft: this notice is awaiting review and completion.</div>
+        <p><b>Who we are:</b> <span id="who"></span>. Contact: <span id="contact"></span>.</p>
+        <p><b>What we collect:</b> your name, business or organisation name (if you have one), email, business postcode and its postcode district, category, your marketing choice and the date you registered.</p>
+        <p><b>Why:</b> to contact you about joining firtyfive, to verify your business and to allocate founding places, which is in our legitimate interests. We only send marketing emails if you tick the optional box (consent), and you can withdraw that at any time.</p>
+        <p><b>Sharing:</b> we don't sell your details. They're stored securely with our hosting provider, and your postcode is checked with postcodes.io to find its district.</p>
+        <p><b>How long:</b> deleted automatically 12 months after you register, unless you take up a founding place or join firtyfive. You can ask us to see, correct or delete your details at any time, and you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+      </details>
+    </div>
+  </section>
   <footer>
     <div class="tag">Your time. <span>Your rewards.</span></div>
     <a href="https://firtyfive.com">firtyfive.com</a>
     <p>© 2026 firtyfive. Discounts apply at participating businesses only, under each business's offer terms.</p>
   </footer>
+<script>
+const API = "https://watch-firtyfive.emergent.host/api";
+const f = document.getElementById("f"), msg = document.getElementById("msg");
+const showPlaces = (p) => {
+  const el = document.getElementById("progress");
+  el.innerHTML = `<div>Postcode district <b>${p.district}</b>${p.town ? " (" + p.town + ")" : ""}</div>
+    <div class="bar">${Array.from({ length: p.total }, (_, i) => `<i class="${i < p.allocated ? "t" : ""}"></i>`).join("")}</div>
+    <div data-testid="district-remaining"><b class="big">${p.remaining}</b> of ${p.total} founding advertiser places left</div>
+    <div style="color:#9aa3a8;font-size:13px">${p.remaining ? "Each founding place gets seven days of free standard advertising." : "All founding places here are taken, but you can still register your interest."}</div>`;
+};
+const check = async () => {
+  const v = document.getElementById("pcCheck").value.trim(), el = document.getElementById("progress");
+  if (!v) return;
+  el.textContent = "Checking…";
+  try {
+    const r = await fetch(API + "/interest/district?postcode=" + encodeURIComponent(v)), j = await r.json();
+    if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Please enter a full UK postcode.");
+    showPlaces(j);
+    if (!f.postcode.value) f.postcode.value = v.toUpperCase();
+  } catch (e) { el.innerHTML = `<span class="msg err">${e.message || "Couldn't check just now. Please try again."}</span>`; }
+};
+document.getElementById("pcBtn").onclick = check;
+document.getElementById("pcCheck").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); check(); } };
+let type = "business", needName = ["business", "charity"];
+fetch(API + "/interest/options").then(r => { if (!r.ok) throw 0; return r.json(); }).then(o => {
+  needName = o.name_required;
+  const t = document.getElementById("types");
+  Object.entries(o.org_types).forEach(([k, l]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = l; b.dataset.testid = "f-type-" + k;
+    b.onclick = () => { type = k; [...t.children].forEach(c => c.classList.toggle("on", c === b));
+      document.getElementById("bnLabel").textContent = needName.includes(k) ? "Business or organisation name" : "Business or trading name (optional)"; };
+    if (k === type) b.classList.add("on"); t.appendChild(b);
+  });
+  o.categories.forEach(c => f.category.add(new Option(c, c)));
+}).catch(() => { msg.className = "msg err"; msg.textContent = "We couldn't load the form just now. Please refresh the page."; msg.dataset.closed = "1"; });
+fetch(API + "/legal/entity").then(r => { if (!r.ok) throw 0; return r.json(); }).then(e => {
+  const name = e.controller_name || "[legal name to be confirmed]";
+  document.getElementById("who").textContent = e.controller_type === "company"
+    ? `${name} (registered in ${e.jurisdiction}, company number ${e.company_number}), trading as firtyfive${e.address ? ", registered office: " + e.address : ""}`
+    : `${name}, a sole trader trading as firtyfive${e.address ? ", " + e.address : ""}`;
+  document.getElementById("contact").textContent = e.privacy_email;
+  document.getElementById("draft").style.display = e.legal_reviewed ? "none" : "";
+  if (!e.open) {
+    const b = f.querySelector(".submit"); b.disabled = true; b.textContent = "Registration opens soon";
+    msg.className = "msg"; msg.textContent = "We're finishing our privacy checks. Registration will open here very shortly.";
+    msg.dataset.closed = "1";
+  }
+}).catch(() => { const b = f.querySelector(".submit"); b.disabled = true; msg.className = "msg err"; msg.textContent = "We couldn't load our privacy details just now. Please refresh before registering."; msg.dataset.closed = "1"; });
+f.onsubmit = async (ev) => {
+  ev.preventDefault(); if (msg.dataset.closed) return; msg.className = "msg"; msg.textContent = "";
+  const d = Object.fromEntries(new FormData(f));
+  const body = { ...d, org_type: type, privacy_ack: f.privacy_ack.checked, marketing_consent: f.marketing_consent.checked };
+  if (!body.contact_name.trim() || !body.email.trim() || !body.postcode.trim() || !body.category) { msg.className = "msg err"; msg.textContent = "Please fill in your name, email, postcode and category."; return; }
+  if (needName.includes(type) && !body.business_name.trim()) { msg.className = "msg err"; msg.textContent = "Please add your business or organisation name."; return; }
+  if (!body.privacy_ack) { msg.className = "msg err"; msg.textContent = "Please confirm you've read the privacy notice."; return; }
+  const btn = f.querySelector(".submit"); btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch(API + "/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(Array.isArray(j.detail) ? "Please check your email address and details." : j.detail);
+    f.outerHTML = `<div class="done" data-testid="f-done"><b>You're on the list.</b>Thanks! We've registered your interest for postcode district <b style="display:inline;font-size:inherit">${j.district}</b>. We'll be in touch before launch.</div>`;
+    showPlaces(j);
+  } catch (e) { msg.className = "msg err"; msg.textContent = e.message || "Something went wrong. Please try again."; btn.disabled = false; btn.textContent = "Register interest"; }
+};
+</script>
 </body>
 </html>
