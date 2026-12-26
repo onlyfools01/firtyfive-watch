@@ -121,7 +121,7 @@
 </style>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="#top"><div class="logo">35</div><div class="word">firtyfive.</div></a><a class="navcta" href="#join" data-testid="nav-join">for businesses</a></div></header>
+  <header><div class="wrap"><a class="brand" href="#top"><div class="logo">35</div><div class="word">firtyfive.</div></a><a class="navcta" href="https://firtyfive.com" data-testid="nav-open-app">Open firtyfive</a></div></header>
 
   <section class="hero" id="top">
     <div class="wrap">
@@ -134,10 +134,11 @@
         <p>firtyfive brings the experience of window shopping into the digital world, connecting people with businesses, products, services, events and opportunities they might otherwise never discover.</p>
       </div>
       <div class="actions">
-        <a class="btn lime" href="#films" data-testid="hero-explore">Discover firtyfive</a>
+        <a class="btn lime" href="https://firtyfive.com" data-testid="hero-start-exploring">Start exploring</a>
         <a class="btn line" href="#join" data-testid="join-cta">Get your business on firtyfive</a>
       </div>
       <div class="tagline">Your time. <span>Your rewards.</span></div>
+      <p style="color:var(--muted);font-size:13px;margin:8px 0 0">No sign-up needed to explore. Create a free account only when you want rewards.</p>
     </div>
   </section>
 
@@ -315,7 +316,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 </script>
 <script>
-const API = "https://watch-firtyfive.emergent.host/api";
+const API = "https://firtyfive.com/api";
 const f = document.getElementById("f"), msg = document.getElementById("msg");
 const showPlaces = (p) => {
   const el = document.getElementById("progress");
