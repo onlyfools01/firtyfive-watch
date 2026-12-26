@@ -298,20 +298,15 @@
     </div>
   </footer>
 <script>
-// Promotional films: add a new film by adding one entry here. "clarify" is optional.
-const FILMS = [
-  { id: "WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk", title: "Launch film", by: "Voiced by George · 44 seconds", slug: "firtyfive-launch-george",
-    extra: [["download with subtitles", "https://stream.mux.com/aSfBY5j5j01n025TuSxrc02cxy02h7GqfNcsgUziX3RmX4o/highest.mp4?download=firtyfive-launch-george-subtitled"]], clarify: true },
-  { id: "y9HukWGkgeSGJaykRqkBwL1tzi87VSfCmZapkO01WZuc", title: "Launch film", by: "Voiced by Alice · 45 seconds", slug: "firtyfive-launch-alice", clarify: true },
-];
+// Films come from /films.json, built from the _films folder: add a film there and it gets its own share page.
 const CLARIFY = `<div class="clarify" data-testid="film-clarification"><strong>Please note: our offer has changed</strong>This film mentions free advertising at launch. That has been replaced by our founding advertiser offer: <b style="color:#fff">seven days of free standard advertising for the first five qualifying, verified businesses in each postcode district</b>. <a href="#join" style="color:#39FF14">Check your district</a>.</div>`;
-document.getElementById("filmList").innerHTML = FILMS.map((v, i) => `
+fetch("/films.json").then((r) => r.json()).then((FILMS) => { document.getElementById("filmList").innerHTML = FILMS.map((v, i) => `
   <article class="film" data-testid="film-${i}">
     <mux-player playback-id="${v.id}" accent-color="#39FF14" metadata-video-title="firtyfive ${v.title} (${v.by})" stream-type="on-demand" poster="https://image.mux.com/${v.id}/thumbnail.jpg?time=1.5"></mux-player>
     ${v.clarify ? CLARIFY : ""}
     <b>${v.title}</b><small>${v.by}</small>
-    <div class="dl"><a href="https://stream.mux.com/${v.id}/highest.mp4?download=${v.slug}">download</a>${(v.extra || []).map(([l, u]) => `<a href="${u}">${l}</a>`).join("")}</div>
-  </article>`).join("");
+    <div class="dl"><a href="${v.url}" style="border-color:#39FF14;color:#39FF14" data-testid="film-share-${i}">share this film</a><a href="https://stream.mux.com/${v.id}/highest.mp4?download=${v.slug}">download</a>${(v.extra || []).map(([l, u]) => `<a href="${u}">${l}</a>`).join("")}</div>
+  </article>`).join(""); });
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 </script>

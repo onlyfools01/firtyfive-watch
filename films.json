@@ -1,0 +1,8 @@
+---
+layout: null
+---
+[{% assign films = site.films | sort: "order" %}{% for f in films %}
+  {"id": {{ f.playback_id | jsonify }}, "title": {{ f.title | jsonify }}, "by": {{ f.by | jsonify }}, "url": {{ f.url | prepend: site.url | jsonify }},
+   "slug": {{ f.download_name | jsonify }}, "clarify": {{ f.clarify | default: false | jsonify }},
+   "extra": {% if f.extra_url %}[[{{ f.extra_label | jsonify }}, {{ f.extra_url | jsonify }}]]{% else %}[]{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]

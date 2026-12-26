@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+{% assign thumb = "https://image.mux.com/" | append: page.playback_id | append: "/thumbnail.jpg?width=1200&height=630&fit_mode=smartcrop&time=2" %}
+<title>{{ page.title }} · firtyfive</title>
+<meta name="description" content="{{ page.description }}" />
+<meta property="og:type" content="video.other" />
+<meta property="og:site_name" content="firtyfive" />
+<meta property="og:title" content="{{ page.title }} · firtyfive" />
+<meta property="og:description" content="{{ page.description }}" />
+<meta property="og:image" content="{{ thumb }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="{{ page.url | prepend: site.url }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0B0D0E" />
+<link rel="canonical" href="{{ page.url | prepend: site.url }}" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@3" defer></script>
+<style>
+  body { margin: 0; background: #0B0D0E; color: #fff; font-family: Manrope, system-ui, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 18px 18px 40px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font: 900 22px Outfit, sans-serif; }
+  .logo { width: 38px; height: 38px; border-radius: 11px; background: #39FF14; color: #000; display: grid; place-items: center; font: 900 19px Outfit, sans-serif; }
+  .pill { text-decoration: none; font: 800 14px Manrope, sans-serif; border-radius: 999px; padding: 12px 18px; display: inline-flex; border: 0; cursor: pointer; }
+  .lime { background: #39FF14; color: #000; } .line { border: 1px solid rgba(255,255,255,.25); color: #fff; background: transparent; }
+  mux-player { width: 100%; aspect-ratio: 9/16; max-height: 78vh; border-radius: 20px; overflow: hidden; }
+  h1 { font: 900 28px/1.1 Outfit, sans-serif; margin: 16px 0 4px; } .by { color: #9aa3a8; font-size: 14px; margin: 0 0 14px; }
+  .clarify { border-radius: 16px; padding: 14px; background: rgba(252,211,77,.1); border: 1px solid rgba(252,211,77,.5); color: #fde68a; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+  .clarify strong { color: #fff; display: block; margin-bottom: 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .small a { color: #9aa3a8; font-size: 13px; margin-right: 12px; }
+  .cta { margin-top: 22px; padding: 20px; border-radius: 22px; background: #121517; border: 1px solid rgba(255,255,255,.08); }
+  .cta b { font: 900 22px Outfit, sans-serif; display: block; margin-bottom: 6px; } .cta b span { color: #39FF14; }
+  .cta p { color: #c9cfd3; margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="/"><span class="logo">35</span>firtyfive.</a><a class="pill lime" href="https://firtyfive.com" data-testid="film-open-app">Open firtyfive</a></div>
+  <mux-player playback-id="{{ page.playback_id }}" accent-color="#39FF14" stream-type="on-demand" poster="https://image.mux.com/{{ page.playback_id }}/thumbnail.jpg?time=1.5" metadata-video-title="firtyfive {{ page.title }}"></mux-player>
+  <h1>{{ page.title }}</h1>
+  <p class="by">{{ page.by }}</p>
+  {% if page.clarify %}
+  <div class="clarify" data-testid="film-clarification"><strong>Please note: our offer has changed</strong>This film mentions free advertising at launch. That has been replaced by our founding advertiser offer: <b style="color:#fff">seven days of free standard advertising for the first five qualifying, verified businesses in each postcode district</b>. <a href="/#join" style="color:#39FF14">Check your district</a>.</div>
+  {% endif %}
+  <div class="row">
+    <button class="pill line" id="share" data-testid="film-share">Share this film</button>
+    <a class="pill lime" href="https://firtyfive.com" data-testid="film-start-exploring">Start exploring</a>
+  </div>
+  <div class="small"><a href="https://stream.mux.com/{{ page.playback_id }}/highest.mp4?download={{ page.download_name }}">download</a>{% if page.extra_url %}<a href="{{ page.extra_url }}">{{ page.extra_label }}</a>{% endif %}<a href="/#films">more films</a></div>
+  <div class="cta"><b>Find what you <span>weren't looking for.</span></b><p>Window shopping from the comfort of your own home. No sign-up needed to explore. Your time. Your rewards.</p><a class="pill lime" href="https://firtyfive.com">Start exploring</a></div>
+</div>
+<script>
+document.getElementById("share").onclick = async () => {
+  const data = { title: {{ page.title | append: " · firtyfive" | jsonify }}, url: location.href.split("#")[0] };
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(data.url); document.getElementById("share").textContent = "Link copied"; } catch { prompt("Copy this link", data.url); }
+};
+</script>
+</body>
+</html>

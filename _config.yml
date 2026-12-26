@@ -1,0 +1,6 @@
+collections:
+  films:
+    output: true
+    permalink: /films/:name/
+url: "https://watch.firtyfive.com"
+exclude: ["README.md"]
