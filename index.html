@@ -3,50 +3,95 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>firtyfive. Your time. Your rewards.</title>
-<meta name="description" content="Watch adverts you'll actually enjoy, and get rewarded. The official firtyfive launch adverts." />
-<meta property="og:title" content="firtyfive. Your time. Your rewards." />
-<meta property="og:description" content="Watch adverts you'll actually enjoy, and get rewarded. firtyfive.com" />
-<meta property="og:image" content="https://image.mux.com/WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk/thumbnail.jpg?time=1.5&width=1200" />
-<meta property="og:type" content="video.other" />
+<title>firtyfive. Find what you weren't looking for.</title>
+<meta name="description" content="Window shopping from the comfort of your own home. Discover local shops, tradespeople, events, brands and unexpected offers on firtyfive. Your time. Your rewards." />
+<meta property="og:title" content="firtyfive. Find what you weren't looking for." />
+<meta property="og:description" content="Your high street. And beyond. Discover, explore and get rewarded. firtyfive.com" />
+<meta property="og:image" content="https://images.pexels.com/photos/34133955/pexels-photo-34133955.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+<meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#0B0D0E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Manrope:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player@3" defer></script>
 <style>
-  :root { --lime: #39FF14; --bg: #0B0D0E; --card: #121517; }
+  :root { --lime: #39FF14; --bg: #0B0D0E; --card: #121517; --muted: #9aa3a8; --soft: #c9cfd3; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: #fff; font-family: Manrope, system-ui, sans-serif;
-         background-image: radial-gradient(ellipse at 50% -10%, rgba(57,255,20,.14), transparent 60%); min-height: 100vh; }
-  header { display: flex; align-items: center; gap: 12px; padding: 22px 22px 6px; max-width: 1100px; margin: 0 auto; }
-  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--lime); color: #000; display: grid; place-items: center;
-          font: 900 22px Outfit, sans-serif; box-shadow: 0 0 28px rgba(57,255,20,.45); }
-  .word { font: 900 26px Outfit, sans-serif; letter-spacing: -.5px; }
-  .hero { max-width: 1100px; margin: 0 auto; padding: 18px 22px 4px; }
-  h1 { font: 900 clamp(34px, 6vw, 58px)/1.02 Outfit, sans-serif; margin: 10px 0 8px; letter-spacing: -1px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: #fff; font-family: Manrope, system-ui, sans-serif; overflow-x: hidden; }
+  ::selection { background: var(--lime); color: #000; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: var(--lime); color: #000; display: grid; place-items: center; font: 900 21px Outfit, sans-serif; box-shadow: 0 0 28px rgba(57,255,20,.45); }
+  .word { font: 900 25px Outfit, sans-serif; letter-spacing: -.5px; }
+  .navcta { color: #000; background: var(--lime); text-decoration: none; font: 800 13px Manrope, sans-serif; padding: 10px 16px; border-radius: 999px; }
+  .hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; padding: 120px 0 56px;
+          background: linear-gradient(180deg, rgba(11,13,14,.55) 0%, rgba(11,13,14,.78) 40%, var(--bg) 100%), url("https://images.pexels.com/photos/34133955/pexels-photo-34133955.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover; }
+  .eyebrow { display: inline-block; font: 800 12px Manrope, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); margin-bottom: 14px; }
+  h1 { font: 900 clamp(42px, 8vw, 88px)/.98 Outfit, sans-serif; letter-spacing: -2px; margin: 0 0 22px; max-width: 900px; }
   h1 span { color: var(--lime); }
-  .lead { color: #c9cfd3; font-size: 17px; max-width: 640px; line-height: 1.5; margin: 0; }
-  .grid { max-width: 1100px; margin: 26px auto 10px; padding: 0 22px; display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .card { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 14px; }
+  .story { max-width: 620px; color: #e6eaec; font-size: 17px; line-height: 1.6; }
+  .story p { margin: 0 0 12px; } .story p.big { font: 700 21px/1.4 Outfit, sans-serif; color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; text-decoration: none; font: 800 15px Manrope, sans-serif; border-radius: 999px; padding: 14px 22px; transition: transform .15s ease, background-color .15s ease; }
+  .btn:active { transform: scale(.96); }
+  .btn.lime { background: var(--lime); color: #000; box-shadow: 0 0 30px rgba(57,255,20,.3); }
+  .btn.line { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(0,0,0,.25); backdrop-filter: blur(12px); }
+  .tagline { margin-top: 26px; font: 900 22px Outfit, sans-serif; } .tagline span { color: var(--lime); }
+  section.s { padding: 72px 0 8px; }
+  h2 { font: 900 clamp(32px, 5vw, 52px)/1.02 Outfit, sans-serif; letter-spacing: -1px; margin: 0 0 14px; }
+  h2 span { color: var(--lime); }
+  .intro { color: var(--soft); font-size: 17px; line-height: 1.6; max-width: 640px; margin: 0 0 26px; }
+  .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 0 -22px; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .tile { flex: 0 0 min(72vw, 260px); scroll-snap-align: start; position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 3/4; background: #222 center/cover; }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.85)); }
+  .tile b { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; font: 800 19px Outfit, sans-serif; }
+  .tile small { display: block; font: 500 13px Manrope, sans-serif; color: var(--soft); margin-top: 3px; }
+  .duo { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .panel { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 24px; }
+  .panel h3 { font: 800 23px Outfit, sans-serif; margin: 10px 0 8px; }
+  .panel p { color: var(--soft); line-height: 1.55; margin: 0; font-size: 15px; }
+  .panel ul { margin: 10px 0 0; padding-left: 18px; color: var(--soft); line-height: 1.6; font-size: 15px; }
+  .chip { display: inline-block; font: 800 11px Manrope, sans-serif; letter-spacing: .8px; text-transform: uppercase; border-radius: 999px; padding: 5px 10px; }
+  .now { background: var(--lime); color: #000; }
+  .soon { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+  .plan { border: 1px dashed rgba(57,255,20,.6); color: var(--lime); }
+  .home { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: stretch; }
+  .photo { border-radius: 28px; min-height: 280px; background: center/cover; }
+  .levels { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin: 16px 0 4px; }
+  .lvl { border-radius: 20px; padding: 14px 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .lvl b { display: block; font: 900 26px Outfit, sans-serif; } .lvl span { font-size: 13px; color: var(--soft); }
+  .who { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .who span { border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 9px 14px; font-weight: 700; font-size: 14px; }
+  table.prices { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  table.prices td { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.07); } table.prices td:last-child { text-align: right; font-weight: 800; color: var(--lime); }
+  .fine { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 12px; }
+  .steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: st; }
+  .step { position: relative; padding: 22px 22px 22px 70px; border-radius: 24px; background: var(--card); border: 1px solid rgba(255,255,255,.08); }
+  .step::before { counter-increment: st; content: counter(st); position: absolute; left: 20px; top: 20px; width: 34px; height: 34px; border-radius: 50%; background: var(--lime); color: #000; display: grid; place-items: center; font: 900 17px Outfit, sans-serif; }
+  .step b { font: 800 18px Outfit, sans-serif; } .step p { margin: 6px 0 0; color: var(--soft); font-size: 15px; line-height: 1.5; }
+  .films { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .film { background: var(--card); border: 1px solid rgba(255,255,255,.08); border-radius: 28px; padding: 14px; }
   mux-player { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; --controls-backdrop-color: rgba(0,0,0,.35); }
-  .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 6px 4px; flex-wrap: wrap; }
-  .meta b { font: 700 19px Outfit, sans-serif; }
-  .meta small { display: block; color: #9aa3a8; font-size: 13px; margin-top: 2px; }
-  .btns { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 6px 6px; }
-  a.btn { text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 11px 18px; transition: transform .15s ease, background-color .15s ease; }
-  a.btn:active { transform: scale(.96); }
-  .primary { background: var(--lime); color: #000; }
-  .ghost { border: 1px solid rgba(255,255,255,.18); color: #fff; }
-  .tiers { max-width: 1100px; margin: 28px auto 0; padding: 0 22px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .tier { border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.05); }
-  footer { max-width: 1100px; margin: 34px auto 0; padding: 26px 22px 40px; border-top: 1px solid rgba(255,255,255,.08); }
-  footer .tag { font: 900 28px Outfit, sans-serif; } footer .tag span { color: var(--lime); }
+  .film > b { display: block; font: 800 19px Outfit, sans-serif; margin: 14px 4px 2px; } .film > small { color: var(--muted); margin: 0 4px; font-size: 13px; }
+  .clarify { margin: 12px 0 4px; border-radius: 18px; padding: 14px; background: rgba(252,211,77,.1); border: 1px solid rgba(252,211,77,.5); font-size: 14px; line-height: 1.5; color: #fde68a; }
+  .clarify strong { color: #fff; display: block; margin-bottom: 4px; }
+  .dl { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 4px 4px; }
+  .dl a { text-decoration: none; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 9px 14px; border: 1px solid rgba(255,255,255,.18); color: #fff; }
+  .today { border: 1px solid rgba(255,255,255,.12); border-radius: 28px; padding: 24px; background: repeating-linear-gradient(135deg, rgba(255,255,255,.015) 0 12px, transparent 12px 24px), var(--card); }
+  .today li { margin-bottom: 8px; }
+  footer { margin-top: 70px; border-top: 1px solid rgba(255,255,255,.08); padding: 30px 0 46px; }
+  footer .tag { font: 900 30px Outfit, sans-serif; } footer .tag span { color: var(--lime); }
   footer a { color: var(--lime); font: 700 20px Outfit, sans-serif; text-decoration: none; }
-  footer p { color: #7d868b; font-size: 12px; margin-top: 16px; }
+  footer p { color: #7d868b; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  #join { max-width: 680px; margin: 0 auto; padding: 72px 22px 0; scroll-margin-top: 10px; }
   .cta { display: inline-flex; margin-top: 18px; background: var(--lime); color: #000; font: 800 17px Outfit, sans-serif; padding: 15px 24px; border-radius: 999px; text-decoration: none; box-shadow: 0 0 30px rgba(57,255,20,.35); transition: transform .15s ease; }
   .cta:active { transform: scale(.96); }
-  #join { max-width: 680px; margin: 40px auto 0; padding: 0 22px; scroll-margin-top: 16px; }
   #join .card { padding: 24px 20px; }
   #join h2 { font: 900 30px/1.05 Outfit, sans-serif; margin: 0 0 10px; letter-spacing: -.5px; } #join h2 span { color: var(--lime); }
   #join p.sub { color: #c9cfd3; font-size: 15px; line-height: 1.5; margin: 0 0 6px; }
@@ -76,34 +121,115 @@
 </style>
 </head>
 <body>
-  <header><div class="logo">35</div><div class="word">firtyfive.</div></header>
-  <section class="hero">
-    <h1>Watch adverts you'll<br /><span>actually enjoy.</span></h1>
-    <p class="lead">firtyfive (say “thirty-five”) rewards you for watching local adverts. Watch 5, 10 or 20 minutes a day for seven days in a row and unlock 5, 10 or 20% off at participating businesses.</p>
-    <a class="cta" href="#join" data-testid="join-cta">Get your business on firtyfive</a>
+  <header><div class="wrap"><a class="brand" href="#top"><div class="logo">35</div><div class="word">firtyfive.</div></a><a class="navcta" href="#join" data-testid="nav-join">for businesses</a></div></header>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow">window shopping, reinvented</span>
+      <h1>Find what you <span>weren't looking for.</span></h1>
+      <div class="story">
+        <p class="big">Remember strolling down the high street, looking through shop windows, with nothing particular in mind?</p>
+        <p>Discovering a hidden gem, an unexpected offer or somewhere new to visit.</p>
+        <p>Now enjoy that experience from the comfort of your own home.</p>
+        <p>firtyfive brings the experience of window shopping into the digital world, connecting people with businesses, products, services, events and opportunities they might otherwise never discover.</p>
+      </div>
+      <div class="actions">
+        <a class="btn lime" href="#films" data-testid="hero-explore">Discover firtyfive</a>
+        <a class="btn line" href="#join" data-testid="join-cta">Get your business on firtyfive</a>
+      </div>
+      <div class="tagline">Your time. <span>Your rewards.</span></div>
+    </div>
   </section>
-  <div class="tiers">
-    <span class="tier" style="color:#CED4DE">silver · 5 min · 5%</span>
-    <span class="tier" style="color:#F6C448">gold · 10 min · 10%</span>
-    <span class="tier" style="color:#AAA0FF">platinum · 20 min · 20%</span>
-  </div>
-  <main class="grid">
-    <article class="card">
-      <mux-player playback-id="WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk" accent-color="#39FF14" metadata-video-title="firtyfive launch advert (George)" stream-type="on-demand" poster="https://image.mux.com/WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk/thumbnail.jpg?time=1.5"></mux-player>
-      <div class="meta"><div><b>Launch advert</b><small>Voiced by George · 44 seconds</small></div></div>
-      <div class="btns">
-        <a class="btn primary" href="https://stream.mux.com/WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk/highest.mp4?download=firtyfive-launch-george">download</a>
-        <a class="btn ghost" href="https://stream.mux.com/aSfBY5j5j01n025TuSxrc02cxy02h7GqfNcsgUziX3RmX4o/highest.mp4?download=firtyfive-launch-george-subtitled">download with subtitles</a>
+
+  <section class="s reveal" id="street">
+    <div class="wrap">
+      <h2>Your high street. <span>And beyond.</span></h2>
+      <p class="intro">Explore independent shops, restaurants, tradespeople, local events, national brands, second-hand items and unexpected offers.</p>
+      <div class="rail" data-testid="street-rail">
+        <div class="tile" style="background-image:url(https://images.pexels.com/photos/34674788/pexels-photo-34674788.jpeg?auto=compress&cs=tinysrgb&w=600)"><b>Independent shops<small>the little places with big character</small></b></div>
+        <div class="tile" style="background-image:url(https://images.unsplash.com/photo-1691067987594-b1b7f84ba55a?w=600&q=80)"><b>Restaurants &amp; cafés<small>your next favourite table</small></b></div>
+        <div class="tile" style="background-image:url(https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=600&q=80)"><b>Tradespeople<small>trusted hands, close to home</small></b></div>
+        <div class="tile" style="background-image:url(https://images.unsplash.com/photo-1635510238778-eb94974402c1?w=600&q=80)"><b>Local events<small>something on this weekend</small></b></div>
+        <div class="tile" style="background-image:url(https://images.pexels.com/photos/41305632/pexels-photo-41305632.jpeg?auto=compress&cs=tinysrgb&w=600)"><b>National brands<small>the names you know, nearby</small></b></div>
+        <div class="tile" style="background-image:url(https://images.pexels.com/photos/13915381/pexels-photo-13915381.jpeg?auto=compress&cs=tinysrgb&w=600)"><b>Second-hand finds<small>one person's clear-out, your treasure</small></b></div>
+        <div class="tile" style="background-image:url(https://images.unsplash.com/photo-1684168412482-daf14fa9ea3a?w=600&q=80)"><b>Unexpected offers<small>the deal you didn't know you needed</small></b></div>
       </div>
-    </article>
-    <article class="card">
-      <mux-player playback-id="y9HukWGkgeSGJaykRqkBwL1tzi87VSfCmZapkO01WZuc" accent-color="#39FF14" metadata-video-title="firtyfive launch advert (Alice)" stream-type="on-demand" poster="https://image.mux.com/y9HukWGkgeSGJaykRqkBwL1tzi87VSfCmZapkO01WZuc/thumbnail.jpg?time=1.5"></mux-player>
-      <div class="meta"><div><b>Launch advert</b><small>Voiced by Alice · 45 seconds</small></div></div>
-      <div class="btns">
-        <a class="btn primary" href="https://stream.mux.com/y9HukWGkgeSGJaykRqkBwL1tzi87VSfCmZapkO01WZuc/highest.mp4?download=firtyfive-launch-alice">download</a>
+    </div>
+  </section>
+
+  <section class="s reveal">
+    <div class="wrap">
+      <h2>Random by default. <span>Relevant by request.</span></h2>
+      <p class="intro">Explore without knowing what you're looking for, or search for something specific whenever you want.</p>
+      <div class="home">
+        <div class="photo" style="background-image:url(https://images.unsplash.com/photo-1758598497259-b51e6ed6c73c?w=900&q=80)" role="img" aria-label="Someone exploring firtyfive on their phone at home"></div>
+        <div style="display:grid;gap:16px">
+          <div class="panel"><span class="chip now">available now</span><h3>Just explore</h3><p>Scroll at your own pace through short videos from businesses near you and across the UK. Each one plays once, and you decide when to move on.</p></div>
+          <div class="panel"><span class="chip now">available now</span><h3>Looking for something?</h3><p>Search by name or category, choose local, regional or national, and follow the places you love so you never miss what they share.</p></div>
+        </div>
       </div>
-    </article>
-  </main>
+    </div>
+  </section>
+
+  <section class="s reveal" id="rewards">
+    <div class="wrap">
+      <h2>Exploring has <span>its rewards.</span></h2>
+      <p class="intro">The time you spend genuinely exploring earns you discounts at participating businesses. Replays, background tabs and automated viewing never count.</p>
+      <div class="duo">
+        <div class="panel" data-testid="route-weekly"><span class="chip now">available now</span><h3>The 7-day route</h3>
+          <p>Explore for the daily minutes below on each of 7 days and unlock your level.</p>
+          <div class="levels">
+            <div class="lvl" style="color:#CED4DE"><b>5%</b><span>Silver<br>5 min a day</span></div>
+            <div class="lvl" style="color:#F6C448"><b>10%</b><span>Gold<br>10 min a day</span></div>
+            <div class="lvl" style="color:#AAA0FF"><b>20%</b><span>Platinum<br>20 min a day</span></div>
+          </div></div>
+        <div class="panel" data-testid="route-35"><span class="chip soon">coming soon</span><h3>The 35-day route</h3>
+          <p>Prefer to dip in and out? Reach Silver, Gold or Platinum with 5, 10 or 20 qualifying days (at least 5 genuine minutes each) within any 35 days.</p>
+          <ul><li>Your highest level applies. Levels don't stack.</li><li>No daily reminders nagging you.</li></ul></div>
+        <div class="panel" data-testid="ad-credit"><span class="chip soon">coming soon</span><h3>Earn advertising credit</h3>
+          <p>Qualify on 35 days in a row and earn <b style="color:#fff">£3 of advertising credit</b> to promote something of your own. It never expires (credit only, not cash).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s reveal" id="advertise">
+    <div class="wrap">
+      <h2>Everyone has something <span>to advertise.</span></h2>
+      <p class="intro">A bike you've outgrown. A new menu. A weekend gig, a charity bake sale or a nationwide launch. firtyfive puts it in front of people who are out exploring, at the same fair price for everyone.</p>
+      <div class="who" data-testid="advertiser-types"><span>private sellers</span><span>tradespeople</span><span>independent businesses</span><span>charities &amp; community groups</span><span>national brands</span></div>
+      <div class="duo">
+        <div class="panel" data-testid="prices-video"><span class="chip plan">planned prices</span><h3>Video campaigns</h3>
+          <p>Fixed prices, paid upfront. No bidding, no surprise bills.</p>
+          <table class="prices"><tr><td>1 day</td><td>from £3</td></tr><tr><td>2 days</td><td>from £4.50</td></tr><tr><td>3 days</td><td>from £5</td></tr><tr><td>7 days</td><td>from £10</td></tr><tr><td>18 days</td><td>from £20</td></tr><tr><td>35 days</td><td>from £35</td></tr></table>
+          <p class="fine">Prices are for a 10-second standard video over 5 miles. Longer videos (up to 90 s), more frequent showing and wider reach (10, 20, 35, 50, 100 miles or national) raise the price. You always see the full price, any discounts and the final amount before you pay.</p></div>
+        <div class="panel" data-testid="odw"><span class="chip soon">coming soon</span><h3>One Day Wonders</h3>
+          <p>A single photo, live for 24 hours in Discover. Perfect for today's special, a last-minute ticket or a one-off item.</p>
+          <table class="prices"><tr><td>One Day Wonder</td><td>from £2</td></tr></table>
+          <p class="fine">Your first One Day Wonder is free. Planned price; options from £2 to £6.</p>
+          <h3 style="margin-top:18px">Opportunity Knocks</h3><p>Optionally alert nearby explorers that something special is happening right now.</p></div>
+        <div class="panel"><span class="chip now">available now</span><h3>Reach the right people</h3>
+          <ul><li>Target a radius around your postcode, a region, the whole UK or online-only.</li><li>Choose how long your campaign runs.</li><li>Pick your category so people searching can find you.</li><li>Explorers who follow you always see what you post.</li></ul></div>
+        <div class="panel" data-testid="follower-discounts"><span class="chip plan">planned levels</span><h3>Grow followers, pay less</h3>
+          <table class="prices"><tr><td>100 genuine followers</td><td>5% off</td></tr><tr><td>500 genuine followers</td><td>10% off</td></tr><tr><td>1,000 genuine followers</td><td>20% off</td></tr></table>
+          <p class="fine">Ongoing discount on your advertising, at your highest level. A £5/month directory profile, keeping you findable between campaigns, is also coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s reveal">
+    <div class="wrap">
+      <h2>From discovery <span>to opportunity.</span></h2>
+      <p class="intro">On firtyfive there's no separate business app. The person exploring today can be the advertiser tomorrow.</p>
+      <div class="steps">
+        <div class="step"><b>Explore</b><p>Find places, products and events you'd never have searched for.</p></div>
+        <div class="step"><b>Follow &amp; save</b><p>Keep the gems, follow the businesses and redeem their offers in person.</p></div>
+        <div class="step"><b>Advertise</b><p>Got something to share? Upload a short video from the same app and reach explorers near you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="reveal" style="padding-top:20px">
+    <div class="wrap"><h2 style="text-align:center;margin-top:60px">Become a <span>founding advertiser.</span></h2></div>
   <section id="join">
     <div class="card">
       <h2>Get your business<br/><span>on firtyfive.</span></h2>
@@ -137,11 +263,57 @@
       </details>
     </div>
   </section>
+  </div>
+
+  <section class="s reveal" id="films">
+    <div class="wrap">
+      <h2>Discover firtyfive <span>through video.</span></h2>
+      <p class="intro">Our films, all in one place. More discovery stories are on the way.</p>
+      <div class="films" id="filmList" data-testid="film-list"></div>
+    </div>
+  </section>
+
+  <section class="s reveal">
+    <div class="wrap">
+      <div class="today" data-testid="where-today">
+        <span class="chip soon">where we are today</span>
+        <h3 style="font:800 24px Outfit,sans-serif;margin:12px 0 10px">Honest about what's built</h3>
+        <ul style="color:var(--soft);line-height:1.6;padding-left:18px;margin:0">
+          <li><b style="color:#fff">Available now:</b> the explore feed, search, follow and save, local to national targeting, video advert uploads, the 7-day rewards route and in-store discount redemption.</li>
+          <li><b style="color:#fff">Coming soon:</b> the 35-day route, £3 advertising credit, One Day Wonders, Opportunity Knocks and directory profiles.</li>
+          <li><b style="color:#fff">Prices:</b> all prices shown are planned. firtyfive isn't taking payments yet.</li>
+          <li><b style="color:#fff">Follower discounts:</b> the app currently uses introductory levels (25, 100 and 500 followers) while the planned 100, 500 and 1,000 levels are introduced.</li>
+          <li><b style="color:#fff">Our launch films</b> mention free advertising at launch. That has been replaced by the founding advertiser offer above.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <div class="tag">Your time. <span>Your rewards.</span></div>
-    <a href="https://firtyfive.com">firtyfive.com</a>
-    <p>© 2026 firtyfive. Discounts apply at participating businesses only, under each business's offer terms.</p>
+    <div class="wrap">
+      <div class="tag">Your time. <span>Your rewards.</span></div>
+      <a href="https://firtyfive.com">firtyfive.com</a>
+      <p>© 2026 firtyfive. Discounts apply at participating businesses only, under each business's offer terms. Planned features and prices may change before they launch.</p>
+    </div>
   </footer>
+<script>
+// Promotional films: add a new film by adding one entry here. "clarify" is optional.
+const FILMS = [
+  { id: "WPcAvGYnmhHr007tIwbRl2JzAHBcyeicDwyNDFcVR3nk", title: "Launch film", by: "Voiced by George · 44 seconds", slug: "firtyfive-launch-george",
+    extra: [["download with subtitles", "https://stream.mux.com/aSfBY5j5j01n025TuSxrc02cxy02h7GqfNcsgUziX3RmX4o/highest.mp4?download=firtyfive-launch-george-subtitled"]], clarify: true },
+  { id: "y9HukWGkgeSGJaykRqkBwL1tzi87VSfCmZapkO01WZuc", title: "Launch film", by: "Voiced by Alice · 45 seconds", slug: "firtyfive-launch-alice", clarify: true },
+];
+const CLARIFY = `<div class="clarify" data-testid="film-clarification"><strong>Please note: our offer has changed</strong>This film mentions free advertising at launch. That has been replaced by our founding advertiser offer: <b style="color:#fff">seven days of free standard advertising for the first five qualifying, verified businesses in each postcode district</b>. <a href="#join" style="color:#39FF14">Check your district</a>.</div>`;
+document.getElementById("filmList").innerHTML = FILMS.map((v, i) => `
+  <article class="film" data-testid="film-${i}">
+    <mux-player playback-id="${v.id}" accent-color="#39FF14" metadata-video-title="firtyfive ${v.title} (${v.by})" stream-type="on-demand" poster="https://image.mux.com/${v.id}/thumbnail.jpg?time=1.5"></mux-player>
+    ${v.clarify ? CLARIFY : ""}
+    <b>${v.title}</b><small>${v.by}</small>
+    <div class="dl"><a href="https://stream.mux.com/${v.id}/highest.mp4?download=${v.slug}">download</a>${(v.extra || []).map(([l, u]) => `<a href="${u}">${l}</a>`).join("")}</div>
+  </article>`).join("");
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
 <script>
 const API = "https://watch-firtyfive.emergent.host/api";
 const f = document.getElementById("f"), msg = document.getElementById("msg");
